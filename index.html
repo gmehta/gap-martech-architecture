@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gap Inc — MarTech Platform Architecture</title>
+<meta name="description" content="Gap Inc marketing-technology platform architecture — one Media Platform serving both Lifecycle (owned/CRM/loyalty) and Performance (paid/acquisition) marketing.">
+<style>
+:root{color-scheme:light;
+ --bg:#f4f6fb;--card:#ffffff;--ink:#0a1f44;--muted:#586182;--line:#e2e6f0;
+ --gap:#002f6c;--gapdk:#001b40;--gaplt:#1a63c4;--accent:#0a7d33;
+ --conf:#0a7d33;--hm:#8a6400;--inf:#b3560a;--leg:#5b6480;
+ --life:#1a63c4;--perf:#7b3fa0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 60px}
+header.hero{background:linear-gradient(120deg,var(--gapdk),var(--gap) 60%,var(--gaplt));color:#fff;border-radius:16px;padding:22px 26px;box-shadow:0 6px 24px rgba(0,47,108,.22);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-40px;top:-30px;width:220px;height:220px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 65%)}
+.hero h1{margin:0 0 4px;font-size:23px;letter-spacing:-.3px}
+.hero .flag{height:6px;width:74px;background:#fff;opacity:.85;border-radius:3px;margin:2px 0 12px}
+.hero p{margin:0;opacity:.94;font-size:14px;max-width:860px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:18px;box-shadow:0 1px 2px rgba(10,31,68,.04)}
+.card h2{margin:0 0 2px;font-size:16px;color:var(--gapdk)}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.note{font-size:12.5px;color:var(--muted);background:#fbfcff;border-left:3px solid var(--gap);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0 0}
+.archlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 12px;align-items:center}
+.archlegend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.d-conf{background:#0a7d33}.d-hm{background:#C8A300}.d-inf{background:#C77700;border:1px dashed #8a5400}.d-leg{background:#c2c7cf;border:1px dashed #8a8f98}
+.edge-solid{width:18px;height:0;border-top:2px solid #5b6480;display:inline-block}
+.edge-dash{width:18px;height:0;border-top:2px dashed #9aa3af;display:inline-block}
+#archHost{width:100%;overflow-x:auto;background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:4px}
+#archSvg{width:100%;height:auto;display:block;min-width:920px;cursor:default}
+.node rect{transition:opacity .15s,stroke-width .15s}
+.node text{pointer-events:none}
+.node{cursor:pointer}
+.bandlabel{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;fill:#9aa3af}
+.bandlabel.life{fill:#4d84cf}.bandlabel.perf{fill:#9a63bd}
+.edge{transition:opacity .15s,stroke-width .15s}
+.foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:24px}
+a{color:var(--gap)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>Gap Inc — MarTech Platform Architecture</h1>
+  <div class="flag"></div>
+  <p>One <b>Media Platform</b> serving both <b>Lifecycle</b> (owned · CRM · loyalty) and <b>Performance</b> (paid · acquisition) marketing across all four Gap Inc. brands — grounded on a shared Google Cloud data foundation, Zeta/Athena AI decisioning, consent and measurement spine. Mapped for the Product Manager II — Media Platform role. Every node carries a source-confidence label.</p>
+</header>
+
+<div class="card">
+  <h2>Platform Architecture — one Media Platform, two marketing motions</h2>
+  <p class="sub">Top → bottom: Data Foundation → Customer Data &amp; Consent → AI Decisioning → <b>Gap Media Platform</b> → <span style="color:var(--life);font-weight:700">Lifecycle (owned)</span> &amp; <span style="color:var(--perf);font-weight:700">Performance (paid)</span> motions → Channels → (foundation) Enablement &amp; Vendors. <b>Click any system</b> to emphasize its flows; click empty space to reset.</p>
+  <div class="archlegend">
+    <span><i class="dot d-conf"></i>Gap-published</span>
+    <span><i class="dot d-hm"></i>HM / JD-stated</span>
+    <span><i class="dot d-inf"></i>Inferred</span>
+    <span><i class="dot d-leg"></i>Legacy / transitioning</span>
+    <span><i class="edge-solid"></i>Confirmed flow</span>
+    <span><i class="edge-dash"></i>Inferred / planned flow</span>
+  </div>
+  <div id="archHost"><svg id="archSvg" viewBox="0 0 1120 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gap Inc marketing platform architecture diagram"></svg></div>
+  <div class="note" id="archInfo"><b>Tip:</b> the <b>Gap Media Platform</b> (gold, center) is the orchestration engine. Above it: the Google-Cloud data + AI that feed it. Below it splits into two motions — <b style="color:var(--life)">Lifecycle</b> (owned CRM / loyalty / transactional) on the left and <b style="color:var(--perf)">Performance</b> (paid / acquisition) on the right — both drawing on the same profile, AI and measurement. Amber row at the bottom is the enablement &amp; vendor foundation.</div>
+</div>
+
+<p class="foot">Assembled from Gap Inc. &amp; partner public press / newsroom (Google Cloud, Zeta, Publicis Sapient, Omnicom), the role's job description, and recruiter Hiring-Manager prep notes. Not an official Gap Inc. artifact. Confidence labels are point-in-time.</p>
+</div>
+
+<script>
+(function(){
+  var SVG="http://www.w3.org/2000/svg";
+  var svg=document.getElementById('archSvg');
+  var bands=[
+    {y:64, label:'Data Foundation — Google Cloud',              fill:'#dae3fc', cls:''},
+    {y:184,label:'Customer Data, Identity & Consent',           fill:'#d5e8d4', cls:''},
+    {y:304,label:'Intelligence & AI Decisioning',              fill:'#f8cecc', cls:''},
+    {y:440,label:'Gap Media Platform — Campaign Orchestration', fill:'#fff2cc', cls:''},
+    {y:576,label:'Lifecycle Marketing — Owned · CRM · Loyalty', fill:'#e0edfb', cls:'life'},
+    {y:704,label:'Performance Marketing — Paid · Acquisition',  fill:'#ece0f5', cls:'perf'},
+    {y:832,label:'Channels & Activation Surfaces',              fill:'#dde7f0', cls:''},
+    {y:990,label:'Enablement & Vendor Foundation',              fill:'#fde9d6', cls:''}
+  ];
+  var H=56;
+  var confStroke={conf:'#0a7d33',hm:'#C8A300',inf:'#C77700',leg:'#8a8f98'};
+  var N=[
+    {id:'bq',b:0,x:250,w:250,t:'BigQuery · Unified Data',s:'Google Cloud',c:'conf'},
+    {id:'fp',b:0,x:585,w:250,t:'1P · Transaction Data',s:'POS · e-comm · app',c:'conf'},
+    {id:'loy',b:0,x:900,w:220,t:'Loyalty Signals',s:'Gap Good Rewards',c:'conf'},
+    {id:'cdp',b:1,x:300,w:280,t:'Unified Profile / CDP',s:'Zeta identity graph',c:'conf'},
+    {id:'blueconic',b:1,x:600,w:180,t:'BlueConic',s:'CDP · transitional',c:'hm'},
+    {id:'consent',b:1,x:870,w:230,t:'Consent & Privacy',s:'CCPA / CPRA gating',c:'inf'},
+    {id:'vertex',b:2,x:255,w:250,t:'Vertex AI · Gemini',s:'prediction · GenAI',c:'conf'},
+    {id:'athena',b:2,x:580,w:230,t:'Athena by Zeta',s:'decisioning layer',c:'conf'},
+    {id:'agents',b:2,x:895,w:230,t:'Agent Studio / Engine',s:'agentic workflows',c:'conf'},
+    {id:'platform',b:3,x:560,w:480,t:'GAP MEDIA PLATFORM',s:'orchestration · personalization · measurement',c:'hm'},
+    {id:'journeys',b:4,x:225,w:200,t:'Lifecycle Journeys',s:'Zeta / Athena',c:'conf'},
+    {id:'crm',b:4,x:445,w:190,t:'CRM & Segmentation',s:'audiences',c:'hm'},
+    {id:'loymod',b:4,x:660,w:190,t:'Loyalty / Rewards',s:'Gap Good Rewards',c:'conf'},
+    {id:'transact',b:4,x:885,w:210,t:'Transactional Msg',s:'★ role owns this',c:'hm'},
+    {id:'gads',b:5,x:225,w:200,t:'Google Ads',s:'search · PMax',c:'conf'},
+    {id:'prog',b:5,x:445,w:190,t:'Programmatic / DSP',s:'display · video',c:'inf'},
+    {id:'social',b:5,x:660,w:190,t:'Paid Social',s:'Meta · TikTok',c:'inf'},
+    {id:'creator',b:5,x:885,w:210,t:'Creator / Affiliate',s:'advocacy program',c:'conf'},
+    {id:'email',b:6,x:200,w:175,t:'Email',s:'owned',c:'conf'},
+    {id:'sms',b:6,x:395,w:150,t:'SMS',s:'Attentive',c:'hm'},
+    {id:'push',b:6,x:565,w:165,t:'Push / In-app',s:'Braze',c:'hm'},
+    {id:'web',b:6,x:750,w:175,t:'Web / E-comm',s:'gap.com',c:'conf'},
+    {id:'paidch',b:6,x:945,w:175,t:'Paid / Social Reach',s:'acquisition',c:'conf'},
+    {id:'gcp',b:7,x:240,w:240,t:'Google Cloud',s:'infra · AI — confirmed',c:'conf'},
+    {id:'pub',b:7,x:560,w:250,t:'Publicis Sapient',s:'operating model',c:'conf'},
+    {id:'omg',b:7,x:880,w:240,t:'Omnicom (OMG)',s:'media AOR',c:'conf'}
+  ];
+  var E=[
+    ['bq','cdp','s'],['fp','cdp','s'],['loy','cdp','s'],
+    ['blueconic','cdp','d'],['consent','cdp','s'],['consent','platform','d'],
+    ['cdp','vertex','s'],['cdp','athena','s'],['cdp','agents','d'],['cdp','platform','s'],
+    ['vertex','platform','s'],['athena','platform','s'],['agents','platform','d'],
+    ['platform','journeys','s'],['platform','crm','s'],['platform','loymod','s'],['platform','transact','s'],
+    ['platform','gads','s'],['platform','prog','d'],['platform','social','d'],['platform','creator','s'],
+    ['journeys','email','s'],['crm','email','d'],['loymod','push','s'],['transact','sms','s'],['transact','email','s'],
+    ['gads','paidch','s'],['prog','paidch','s'],['social','paidch','s'],['creator','paidch','s'],
+    ['gcp','bq','s'],['pub','platform','d'],['omg','gads','d'],['omg','social','d']
+  ];
+  var byId={}; N.forEach(function(n){byId[n.id]=n;});
+  function cy(n){return bands[n.b].y;}
+  bands.forEach(function(bd){
+    var tx=document.createElementNS(SVG,'text');
+    tx.setAttribute('x',12); tx.setAttribute('y',bd.y-H/2-8);
+    tx.setAttribute('class','bandlabel'+(bd.cls?' '+bd.cls:'')); tx.textContent=bd.label;
+    svg.appendChild(tx);
+  });
+  var edgeEls=[];
+  E.forEach(function(e){
+    var a=byId[e[0]],b=byId[e[1]];
+    var x1=a.x,y1=cy(a)+H/2, x2=b.x,y2=cy(b)-H/2;
+    var my=(y1+y2)/2;
+    var p=document.createElementNS(SVG,'path');
+    p.setAttribute('d','M'+x1+','+y1+' C'+x1+','+my+' '+x2+','+my+' '+x2+','+y2);
+    p.setAttribute('fill','none');
+    p.setAttribute('stroke','#9aa3af');
+    p.setAttribute('stroke-width','1.8');
+    p.setAttribute('class','edge');
+    if(e[2]==='d') p.setAttribute('stroke-dasharray','5 4');
+    p.setAttribute('data-a',e[0]); p.setAttribute('data-b',e[1]);
+    svg.appendChild(p); edgeEls.push(p);
+  });
+  var nodeEls={};
+  N.forEach(function(n){
+    var g=document.createElementNS(SVG,'g'); g.setAttribute('class','node'); g.setAttribute('data-id',n.id);
+    var x=n.x-n.w/2, y=cy(n)-H/2;
+    var isHero=(n.id==='platform');
+    var r=document.createElementNS(SVG,'rect');
+    r.setAttribute('x',x);r.setAttribute('y',isHero?y-3:y);r.setAttribute('width',n.w);r.setAttribute('height',isHero?H+6:H);
+    r.setAttribute('rx',10); r.setAttribute('fill',bands[n.b].fill);
+    r.setAttribute('stroke',confStroke[n.c]); r.setAttribute('stroke-width', isHero?3.2:(n.c==='conf'||n.c==='hm'?2:1.6));
+    if(n.c==='inf'||n.c==='leg') r.setAttribute('stroke-dasharray','6 4');
+    g.appendChild(r);
+    var t1=document.createElementNS(SVG,'text');
+    t1.setAttribute('x',n.x);t1.setAttribute('y',cy(n)-4);t1.setAttribute('text-anchor','middle');
+    t1.setAttribute('font-size',isHero?'15':'12.5');t1.setAttribute('font-weight','700');t1.setAttribute('fill','#0a1f44');
+    t1.textContent=n.t; g.appendChild(t1);
+    var t2=document.createElementNS(SVG,'text');
+    t2.setAttribute('x',n.x);t2.setAttribute('y',cy(n)+13);t2.setAttribute('text-anchor','middle');
+    t2.setAttribute('font-size','10.5');t2.setAttribute('fill','#586182');
+    t2.textContent=n.s; g.appendChild(t2);
+    var dot=document.createElementNS(SVG,'circle');
+    dot.setAttribute('cx',x+11);dot.setAttribute('cy',(isHero?y-3:y)+11);dot.setAttribute('r',4);
+    dot.setAttribute('fill',confStroke[n.c]); g.appendChild(dot);
+    svg.appendChild(g); nodeEls[n.id]=g;
+    g.addEventListener('click',function(ev){ev.stopPropagation();focusNode(n.id);});
+  });
+  var defaultInfo="<b>Tip:</b> the <b>Gap Media Platform</b> (gold, center) is the orchestration engine. Above it: the Google-Cloud data + AI that feed it. Below it splits into two motions — <b style='color:#1a63c4'>Lifecycle</b> (owned CRM / loyalty / transactional) on the left and <b style='color:#7b3fa0'>Performance</b> (paid / acquisition) on the right — both drawing on the same profile, AI and measurement. Amber row at the bottom is the enablement & vendor foundation.";
+  function reset(){
+    edgeEls.forEach(function(p){p.style.opacity='';p.setAttribute('stroke','#9aa3af');p.setAttribute('stroke-width','1.8');});
+    Object.keys(nodeEls).forEach(function(k){nodeEls[k].style.opacity='';});
+    document.getElementById('archInfo').innerHTML=defaultInfo;
+  }
+  function focusNode(id){
+    var connected={}; connected[id]=1;
+    edgeEls.forEach(function(p){
+      var a=p.getAttribute('data-a'),b=p.getAttribute('data-b');
+      if(a===id||b===id){p.style.opacity='1';p.setAttribute('stroke','#002f6c');p.setAttribute('stroke-width','3');connected[a]=1;connected[b]=1;}
+      else{p.style.opacity='.12';}
+    });
+    Object.keys(nodeEls).forEach(function(k){nodeEls[k].style.opacity=connected[k]?'1':'.28';});
+    var n=byId[id];
+    var flows=E.filter(function(e){return e[0]===id||e[1]===id;}).map(function(e){return e[0]===id?('→ '+byId[e[1]].t):(byId[e[0]].t+' →');});
+    document.getElementById('archInfo').innerHTML='<b>'+n.t+'</b> · '+n.s+' &nbsp;—&nbsp; '+(flows.length?flows.join(' &nbsp;·&nbsp; '):'no mapped flows')+'.';
+  }
+  svg.addEventListener('click',reset);
+})();
+</script>
+</body>
+</html>
