@@ -62,10 +62,10 @@ a{color:var(--gap)}
   </div>
   <div id="archHost"><svg id="archSvg" viewBox="0 0 1120 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gap Inc marketing platform architecture diagram"></svg></div>
   <div class="note" id="archInfo"><b>Tip:</b> the <b>Gap Media Platform</b> (gold, center) is the orchestration engine. Above it: the Google-Cloud data + AI that feed it. Below it splits into two motions — <b style="color:var(--life)">Lifecycle</b> (owned CRM / loyalty / transactional) on the left and <b style="color:var(--perf)">Performance</b> (paid / acquisition) on the right — both drawing on the same profile, AI and measurement. Amber row at the bottom is the enablement &amp; vendor foundation.</div>
-  <div class="note" style="border-left-color:var(--life)"><b>Migration sequence (per hiring-manager round 1):</b> CDP vendor → <b>Zeta</b>, the single owned-channel <b>activation vendor</b> — consolidating email, SMS &amp; push off the legacy tools (Attentive, Braze, SFMC). Go-live is phased by channel: <b>Push (Feb)</b> → SMS → Email (email lags for IP warming), then rolled out brand-by-brand over ~4 weeks. Agentic capability targeted for launch (Zeta-native agents + GAP's own data-platform agents, early next year). <b>★</b> marks this role's primary focus — owned-media activation.</div>
+  <div class="note" style="border-left-color:var(--life)"><b>Migration sequence (per hiring-manager round 1):</b> internal data platforms + <b>Tealium</b> + product catalog → CDP → <b>Zeta</b>, the single owned-channel <b>activation vendor</b> — consolidating email, SMS &amp; push off the legacy tools (Attentive, Braze, SFMC). Go-live is phased by channel: <b>Push (Feb)</b> → SMS → Email (email lags for IP warming), then rolled out brand-by-brand over ~4 weeks. Agentic capability targeted for launch (Zeta-native agents + GAP's own data-platform agents, early next year). <b>★</b> marks this role's primary focus — owned-media activation.</div>
 </div>
 
-<p class="foot">Assembled from Gap Inc. &amp; partner public press / newsroom (Google Cloud, Zeta, Publicis Sapient, Omnicom), the role's job description, and recruiter Hiring-Manager prep notes. Not an official Gap Inc. artifact. Confidence labels are point-in-time. Note: Zeta is the owned-channel activation vendor (not the CDP); the CDP vendor name (BlueConic / Blue Core) is unconfirmed.</p>
+<p class="foot">Assembled from Gap Inc. &amp; partner public press / newsroom (Google Cloud, Zeta, Publicis Sapient, Omnicom), the role's job description, and recruiter Hiring-Manager prep notes. Not an official Gap Inc. artifact. Confidence labels are point-in-time. Note: Zeta is the owned-channel activation vendor (not the CDP). Tealium was named by the hiring manager as a data/CDP layer feeding Zeta; any separate CDP vendor (BlueConic / Blue Core) is unconfirmed.</p>
 </div>
 
 <script>
@@ -86,10 +86,10 @@ a{color:var(--gap)}
   var confStroke={conf:'#0a7d33',hm:'#C8A300',inf:'#C77700',leg:'#8a8f98'};
   var N=[
     {id:'bq',b:0,x:250,w:250,t:'BigQuery · Unified Data',s:'Google Cloud',c:'conf'},
-    {id:'fp',b:0,x:585,w:250,t:'1P · Transaction Data',s:'POS · e-comm · catalog · TLEM',c:'conf'},
+    {id:'fp',b:0,x:585,w:250,t:'1P · Transaction Data',s:'POS · e-comm · product catalog',c:'conf'},
     {id:'loy',b:0,x:900,w:220,t:'Loyalty Signals',s:'Gap Good Rewards',c:'conf'},
-    {id:'cdp',b:1,x:300,w:280,t:'Customer Data Platform',s:'CDP vendor → Zeta',c:'hm'},
-    {id:'blueconic',b:1,x:600,w:180,t:'BlueConic / Blue Core?',s:'CDP vendor — TBC',c:'inf'},
+    {id:'cdp',b:1,x:300,w:280,t:'Tealium',s:'CDP / tags → Zeta',c:'hm'},
+    {id:'blueconic',b:1,x:600,w:180,t:'BlueConic / Blue Core?',s:'other CDP? — TBC',c:'inf'},
     {id:'consent',b:1,x:870,w:230,t:'Consent & Privacy',s:'CCPA / CPRA gating',c:'inf'},
     {id:'vertex',b:2,x:255,w:250,t:'Vertex AI · Gemini',s:'prediction · GenAI',c:'conf'},
     {id:'athena',b:2,x:580,w:230,t:'Athena by Zeta',s:'decisioning layer',c:'conf'},
