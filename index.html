@@ -46,7 +46,7 @@ a{color:var(--gap)}
 <header class="hero">
   <h1>Gap Inc — MarTech Platform Architecture</h1>
   <div class="flag"></div>
-  <p>One <b>Media Platform</b> serving both <b>Lifecycle</b> (owned · CRM · loyalty) and <b>Performance</b> (paid · acquisition) marketing across all four Gap Inc. brands — grounded on a shared Google Cloud data foundation, Zeta/Athena AI decisioning, consent and measurement spine. Mapped for the Product Manager II — Media Platform role. Every node carries a source-confidence label.</p>
+  <p>One <b>Media Platform</b> serving both <b>Lifecycle</b> (owned · CRM · loyalty) and <b>Performance</b> (paid · acquisition) marketing across all four Gap Inc. brands — a shared Google Cloud data foundation and a CDP that feeds <b>Zeta</b>, the single owned-channel <b>activation vendor</b> (email · SMS · push), consolidating the legacy channel tools. Mapped for the Product Manager II — Media Platform role. Every node carries a source-confidence label.</p>
 </header>
 
 <div class="card">
@@ -62,9 +62,10 @@ a{color:var(--gap)}
   </div>
   <div id="archHost"><svg id="archSvg" viewBox="0 0 1120 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gap Inc marketing platform architecture diagram"></svg></div>
   <div class="note" id="archInfo"><b>Tip:</b> the <b>Gap Media Platform</b> (gold, center) is the orchestration engine. Above it: the Google-Cloud data + AI that feed it. Below it splits into two motions — <b style="color:var(--life)">Lifecycle</b> (owned CRM / loyalty / transactional) on the left and <b style="color:var(--perf)">Performance</b> (paid / acquisition) on the right — both drawing on the same profile, AI and measurement. Amber row at the bottom is the enablement &amp; vendor foundation.</div>
+  <div class="note" style="border-left-color:var(--life)"><b>Migration sequence (per hiring-manager round 1):</b> CDP vendor → <b>Zeta</b>, the single owned-channel <b>activation vendor</b> — consolidating email, SMS &amp; push off the legacy tools (Attentive, Braze, SFMC). Go-live is phased by channel: <b>Push (Feb)</b> → SMS → Email (email lags for IP warming), then rolled out brand-by-brand over ~4 weeks. Agentic capability targeted for launch (Zeta-native agents + GAP's own data-platform agents, early next year). <b>★</b> marks this role's primary focus — owned-media activation.</div>
 </div>
 
-<p class="foot">Assembled from Gap Inc. &amp; partner public press / newsroom (Google Cloud, Zeta, Publicis Sapient, Omnicom), the role's job description, and recruiter Hiring-Manager prep notes. Not an official Gap Inc. artifact. Confidence labels are point-in-time.</p>
+<p class="foot">Assembled from Gap Inc. &amp; partner public press / newsroom (Google Cloud, Zeta, Publicis Sapient, Omnicom), the role's job description, and recruiter Hiring-Manager prep notes. Not an official Gap Inc. artifact. Confidence labels are point-in-time. Note: Zeta is the owned-channel activation vendor (not the CDP); the CDP vendor name (BlueConic / Blue Core) is unconfirmed.</p>
 </div>
 
 <script>
@@ -85,26 +86,26 @@ a{color:var(--gap)}
   var confStroke={conf:'#0a7d33',hm:'#C8A300',inf:'#C77700',leg:'#8a8f98'};
   var N=[
     {id:'bq',b:0,x:250,w:250,t:'BigQuery · Unified Data',s:'Google Cloud',c:'conf'},
-    {id:'fp',b:0,x:585,w:250,t:'1P · Transaction Data',s:'POS · e-comm · app',c:'conf'},
+    {id:'fp',b:0,x:585,w:250,t:'1P · Transaction Data',s:'POS · e-comm · catalog · TLEM',c:'conf'},
     {id:'loy',b:0,x:900,w:220,t:'Loyalty Signals',s:'Gap Good Rewards',c:'conf'},
-    {id:'cdp',b:1,x:300,w:280,t:'Unified Profile / CDP',s:'Zeta identity graph',c:'conf'},
-    {id:'blueconic',b:1,x:600,w:180,t:'BlueConic',s:'CDP · transitional',c:'hm'},
+    {id:'cdp',b:1,x:300,w:280,t:'Customer Data Platform',s:'CDP vendor → Zeta',c:'hm'},
+    {id:'blueconic',b:1,x:600,w:180,t:'BlueConic / Blue Core?',s:'CDP vendor — TBC',c:'inf'},
     {id:'consent',b:1,x:870,w:230,t:'Consent & Privacy',s:'CCPA / CPRA gating',c:'inf'},
     {id:'vertex',b:2,x:255,w:250,t:'Vertex AI · Gemini',s:'prediction · GenAI',c:'conf'},
     {id:'athena',b:2,x:580,w:230,t:'Athena by Zeta',s:'decisioning layer',c:'conf'},
-    {id:'agents',b:2,x:895,w:230,t:'Agent Studio / Engine',s:'agentic workflows',c:'conf'},
+    {id:'agents',b:2,x:895,w:230,t:'Agentic Layer',s:'Zeta-native + GAP internal',c:'conf'},
     {id:'platform',b:3,x:560,w:480,t:'GAP MEDIA PLATFORM',s:'orchestration · personalization · measurement',c:'hm'},
-    {id:'journeys',b:4,x:225,w:200,t:'Lifecycle Journeys',s:'Zeta / Athena',c:'conf'},
+    {id:'journeys',b:4,x:225,w:200,t:'★ Zeta Owned Activation',s:'email·SMS·push unified',c:'conf'},
     {id:'crm',b:4,x:445,w:190,t:'CRM & Segmentation',s:'audiences',c:'hm'},
     {id:'loymod',b:4,x:660,w:190,t:'Loyalty / Rewards',s:'Gap Good Rewards',c:'conf'},
-    {id:'transact',b:4,x:885,w:210,t:'Transactional Msg',s:'★ role owns this',c:'hm'},
+    {id:'transact',b:4,x:885,w:210,t:'Lifecycle Journeys',s:'triggers · campaigns',c:'hm'},
     {id:'gads',b:5,x:225,w:200,t:'Google Ads',s:'search · PMax',c:'conf'},
     {id:'prog',b:5,x:445,w:190,t:'Programmatic / DSP',s:'display · video',c:'inf'},
     {id:'social',b:5,x:660,w:190,t:'Paid Social',s:'Meta · TikTok',c:'inf'},
     {id:'creator',b:5,x:885,w:210,t:'Creator / Affiliate',s:'advocacy program',c:'conf'},
-    {id:'email',b:6,x:200,w:175,t:'Email',s:'owned',c:'conf'},
-    {id:'sms',b:6,x:395,w:150,t:'SMS',s:'Attentive',c:'hm'},
-    {id:'push',b:6,x:565,w:165,t:'Push / In-app',s:'Braze',c:'hm'},
+    {id:'email',b:6,x:200,w:175,t:'Email',s:'via Zeta · IP warming',c:'conf'},
+    {id:'sms',b:6,x:395,w:150,t:'SMS',s:'Attentive → Zeta',c:'leg'},
+    {id:'push',b:6,x:565,w:165,t:'Push / In-app',s:'Braze → Zeta',c:'leg'},
     {id:'web',b:6,x:750,w:175,t:'Web / E-comm',s:'gap.com',c:'conf'},
     {id:'paidch',b:6,x:945,w:175,t:'Paid / Social Reach',s:'acquisition',c:'conf'},
     {id:'gcp',b:7,x:240,w:240,t:'Google Cloud',s:'infra · AI — confirmed',c:'conf'},
